@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 20 juin 2025 à 04:23
+-- Généré le : dim. 22 juin 2025 à 11:12
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -44,22 +44,23 @@ CREATE TABLE `carads` (
   `price` decimal(10,2) NOT NULL,
   `gearbox` enum('Manual','Automatic') NOT NULL,
   `wd` enum('2WD','4WD') NOT NULL,
-  `is_available` tinyint(1) NOT NULL DEFAULT 1
+  `is_available` tinyint(1) NOT NULL DEFAULT 1,
+  `enginesize` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `carads`
 --
 
-INSERT INTO `carads` (`id`, `title`, `original_pub_date`, `original_url`, `local_url`, `scraped_date`, `carBrand`, `carModel`, `year`, `currentMiles`, `carType`, `energy`, `country`, `price`, `gearbox`, `wd`, `is_available`) VALUES
-(2, 'Peugeot 5008', '0000-00-00', 'https://www.spoticar.fr/voitures-occasion/peugeot-5008-puretech-130ch-ss-eat8-active-pack-cote-d-or-chenove-1203552736', 'url', '2025-06-03 19:23:39', 'Peugeot', '5008', '2021', 114844, 'Sedan', 'Petrol', 'France', 18489.00, 'Automatic', '', 1),
-(3, 'Citroën C3', '0000-00-00', 'https://www.spoticar.fr/voitures-occasion/citroen-c3-puretech-110-ch-bvm6-max-rhone-corbas-1203548991', 'url', '2025-06-03 19:24:17', 'Citroën', 'C3', '2024', 19193, 'Hatchback', 'Petrol', 'France', 13865.00, 'Manual', '', 1),
-(4, 'Smart Fortwo - PASSION COUPE 90HP - 2016\nID: CO4687', '0000-00-00', 'https://caroutlet.es/car/smart-fortwo-2016-2/', 'url', '2025-06-03 19:27:12', 'Smart', 'Fortwo', '2016', 66707, 'Sedan', 'Petrol', 'Spain', 9995.00, 'Automatic', '', 1),
-(5, 'Ford Fiesta - NEW FIESTA TREND + 84HP - 2018\nID: CO4690', '0000-00-00', 'https://caroutlet.es/car/ford-fiesta-2018-7/', 'url', '2025-06-03 19:27:36', 'Ford', 'Fiesta', '2018', 80680, 'Hatchback', 'Petrol', 'Spain', 11495.00, 'Manual', '', 1),
-(6, 'Mercedes GLA Class - GLA 200 FULL AMG PACK 156HP - 2020\nID: CO4731', '0000-00-00', 'https://caroutlet.es/car/mercedes-gla-class-2020/', 'url', '2025-06-03 19:28:04', 'Mercedes', 'GLA', '2020', 56777, 'SUV', 'Petrol', 'Spain', 29995.00, 'Automatic', '', 1),
-(8, 'Peugeot 308', '0000-00-00', 'https://www.romana-auto.it/usate/peugeot-308-bluehdi-130-s%26s-eat8-allure-pack-a22938/', 'url', '2025-06-03 19:31:52', 'Peugeot', '308', '2023', 72866, '', 'Diesel', 'Italien', 19450.00, 'Manual', '', 1),
-(9, 'Volkswagen T-Cross', '0000-00-00', 'https://www.romana-auto.it/usate/volkswagen-t-cross-1-0-tsi-life-con-montaggio-gpl-a21599/', 'url', '2025-06-03 19:32:03', 'Volkswagen', 'T-Cross', '2024', 22421, '', 'Petrol', 'Italien', 17750.00, 'Manual', '', 1),
-(10, 'Toyota Yaris Cross', '0000-00-00', 'https://www.romana-auto.it/usate/toyota-yaris-cross-1-5-hybrid-5p--e-cvt-awd-i-business-a21583/', 'url', '2025-06-03 19:32:12', 'Toyota', 'Yaris', '2024', 6781, '', 'Hybrid', 'Italien', 24600.00, 'Manual', '', 1);
+INSERT INTO `carads` (`id`, `title`, `original_pub_date`, `original_url`, `local_url`, `scraped_date`, `carBrand`, `carModel`, `year`, `currentMiles`, `carType`, `energy`, `country`, `price`, `gearbox`, `wd`, `is_available`, `enginesize`) VALUES
+(2, 'Peugeot 5008', '0000-00-00', 'https://www.spoticar.fr/voitures-occasion/peugeot-5008-puretech-130ch-ss-eat8-active-pack-cote-d-or-chenove-1203552736', 'url', '2025-06-03 19:23:39', 'Peugeot', '5008', '2021', 114844, 'Sedan', 'Petrol', 'France', 18489.00, 'Automatic', '', 1, 1199),
+(3, 'Citroën C3', '0000-00-00', 'https://www.spoticar.fr/voitures-occasion/citroen-c3-puretech-110-ch-bvm6-max-rhone-corbas-1203548991', 'url', '2025-06-03 19:24:17', 'Citroën', 'C3', '2024', 19193, 'Hatchback', 'Petrol', 'France', 13865.00, 'Manual', '', 1, 1199),
+(4, 'Smart Fortwo - PASSION COUPE 90HP - 2016\nID: CO4687', '0000-00-00', 'https://caroutlet.es/car/smart-fortwo-2016-2/', 'url', '2025-06-03 19:27:12', 'Smart', 'Fortwo', '2016', 66707, 'Sedan', 'Petrol', 'Spain', 9995.00, 'Automatic', '', 1, 898),
+(5, 'Ford Fiesta - NEW FIESTA TREND + 84HP - 2018\nID: CO4690', '0000-00-00', 'https://caroutlet.es/car/ford-fiesta-2018-7/', 'url', '2025-06-03 19:27:36', 'Ford', 'Fiesta', '2018', 80680, 'Hatchback', 'Petrol', 'Spain', 11495.00, 'Manual', '', 1, 998),
+(6, 'Mercedes GLA Class - GLA 200 FULL AMG PACK 156HP - 2020\nID: CO4731', '0000-00-00', 'https://caroutlet.es/car/mercedes-gla-class-2020/', 'url', '2025-06-03 19:28:04', 'Mercedes', 'GLA', '2020', 56777, 'SUV', 'Petrol', 'Spain', 29995.00, 'Automatic', '', 1, 1332),
+(8, 'Peugeot 308', '0000-00-00', 'https://www.romana-auto.it/usate/peugeot-308-bluehdi-130-s%26s-eat8-allure-pack-a22938/', 'url', '2025-06-03 19:31:52', 'Peugeot', '308', '2023', 72866, '', 'Diesel', 'Italien', 19450.00, 'Manual', '', 1, 1499),
+(9, 'Volkswagen T-Cross', '0000-00-00', 'https://www.romana-auto.it/usate/volkswagen-t-cross-1-0-tsi-life-con-montaggio-gpl-a21599/', 'url', '2025-06-03 19:32:03', 'Volkswagen', 'T-Cross', '2024', 22421, '', 'Petrol', 'Italien', 17750.00, 'Manual', '', 1, 999),
+(10, 'Toyota Yaris Cross', '0000-00-00', 'https://www.romana-auto.it/usate/toyota-yaris-cross-1-5-hybrid-5p--e-cvt-awd-i-business-a21583/', 'url', '2025-06-03 19:32:12', 'Toyota', 'Yaris', '2024', 6781, '', 'Hybrid', 'Italien', 24600.00, 'Manual', '', 1, 1496);
 
 -- --------------------------------------------------------
 
@@ -255,6 +256,42 @@ INSERT INTO `caradsimages` (`image_id`, `carads_id`, `image_title`, `image_url`)
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `chats`
+--
+
+CREATE TABLE `chats` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `seller_id` int(11) NOT NULL DEFAULT 1,
+  `car_id` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `chats`
+--
+
+INSERT INTO `chats` (`id`, `user_id`, `seller_id`, `car_id`, `created_at`, `updated_at`) VALUES
+(4, 1, 1, NULL, '2025-06-22 08:39:54', '2025-06-22 08:39:54');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `messages`
+--
+
+CREATE TABLE `messages` (
+  `id` int(11) NOT NULL,
+  `chat_id` int(11) NOT NULL,
+  `sender_id` int(11) NOT NULL,
+  `message` text NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `users`
 --
 
@@ -281,8 +318,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `email`, `fullname`, `phonenumber`, `address`, `wilaya`, `baladiya`, `country`, `registration_date`, `last_login_date`, `user_ip`, `role`, `subscribed`) VALUES
-(1, 'wassim', '$2b$12$dRr1lrBH594tjrXeL7Fak.E9/HeXxgud0vTtEkU61nW5iCSOqebgm', 'wassim@gmail.com', 'Wassim Abdessalam Merakchi', '0799906096', 'Cite 01', '4-Oum El Bouaghi', 'Ain Beida', 'Algeria', '2025-05-17 18:24:13', NULL, NULL, 'admin', '0'),
-(2, 'Rayane Akram Harkat', '$2b$12$JymMeKATYP/dPV2ZwCtgUeHwK8K2ldg0SWwtBXePqWxs9GhTgp5Be', 'akram@gmail.com', NULL, NULL, NULL, NULL, NULL, NULL, '2025-06-20 01:23:23', NULL, NULL, 'user', '0');
+(1, 'wassim', '$2b$12$dRr1lrBH594tjrXeL7Fak.E9/HeXxgud0vTtEkU61nW5iCSOqebgm', 'wassim@gmail.com', 'Wassim Abdessalam Merakchi', '0799906096', 'Cite 01', '4-Oum El Bouaghi', 'Ain Beida', 'Algeria', '2025-05-17 18:24:13', NULL, NULL, 'admin', '1'),
+(2, 'Rayane Akram Harkat', '$2b$12$JymMeKATYP/dPV2ZwCtgUeHwK8K2ldg0SWwtBXePqWxs9GhTgp5Be', 'akram@gmail.com', NULL, NULL, NULL, NULL, NULL, NULL, '2025-06-20 01:23:23', NULL, NULL, 'user', '1'),
+(6, 'rayane', '$2b$12$ZEo.MguFXXEy7Q7.SWg6d.qNCHvbwMghkfO0jVMYdJKDf8FGJpxze', 'rayane@gmail.com', NULL, NULL, NULL, NULL, NULL, NULL, '2025-06-21 06:19:32', NULL, NULL, 'user', '0');
 
 -- --------------------------------------------------------
 
@@ -306,38 +344,6 @@ INSERT INTO `user_favorites` (`id`, `user_id`, `car_id`, `created_at`) VALUES
 (33, 1, 4, '2025-06-17 02:42:27');
 
 --
---
-
--- Structure de la table chat
-
-CREATE TABLE `chats` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
-  `seller_id` int(11) NOT NULL DEFAULT 1, -- Default to admin/support
-  `car_id` int(11) DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`),
-  KEY `seller_id` (`seller_id`),
-  KEY `car_id` (`car_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
-
--- Structure de la table messages 
-
-CREATE TABLE `messages` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `chat_id` int(11) NOT NULL,
-  `sender_id` int(11) NOT NULL,
-  `message` text NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `chat_id` (`chat_id`),
-  KEY `sender_id` (`sender_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- Index pour les tables déchargées
 --
 
@@ -353,6 +359,23 @@ ALTER TABLE `carads`
 ALTER TABLE `caradsimages`
   ADD PRIMARY KEY (`image_id`),
   ADD KEY `carads_id` (`carads_id`);
+
+--
+-- Index pour la table `chats`
+--
+ALTER TABLE `chats`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `seller_id` (`seller_id`),
+  ADD KEY `car_id` (`car_id`);
+
+--
+-- Index pour la table `messages`
+--
+ALTER TABLE `messages`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `chat_id` (`chat_id`),
+  ADD KEY `sender_id` (`sender_id`);
 
 --
 -- Index pour la table `users`
@@ -387,16 +410,28 @@ ALTER TABLE `caradsimages`
   MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=198;
 
 --
+-- AUTO_INCREMENT pour la table `chats`
+--
+ALTER TABLE `chats`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT pour la table `messages`
+--
+ALTER TABLE `messages`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT pour la table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT pour la table `user_favorites`
 --
 ALTER TABLE `user_favorites`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- Contraintes pour les tables déchargées
@@ -409,27 +444,27 @@ ALTER TABLE `caradsimages`
   ADD CONSTRAINT `caradsimages_ibfk_1` FOREIGN KEY (`carads_id`) REFERENCES `carads` (`id`) ON DELETE CASCADE;
 
 --
--- Contraintes pour la table `user_favorites`
+-- Contraintes pour la table `chats`
 --
-ALTER TABLE `user_favorites`
-  ADD CONSTRAINT `user_favorites_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `user_favorites_ibfk_2` FOREIGN KEY (`car_id`) REFERENCES `carads` (`id`) ON DELETE CASCADE;
-COMMIT;
-
---
--- Contraintes pour la table chat 
-
 ALTER TABLE `chats`
   ADD CONSTRAINT `chats_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `chats_ibfk_2` FOREIGN KEY (`seller_id`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `chats_ibfk_3` FOREIGN KEY (`car_id`) REFERENCES `carads` (`id`);
 
 --
--- Contraintes pour la tabe messages 
-
+-- Contraintes pour la table `messages`
+--
 ALTER TABLE `messages`
   ADD CONSTRAINT `messages_ibfk_1` FOREIGN KEY (`chat_id`) REFERENCES `chats` (`id`),
   ADD CONSTRAINT `messages_ibfk_2` FOREIGN KEY (`sender_id`) REFERENCES `users` (`id`);
+
+--
+-- Contraintes pour la table `user_favorites`
+--
+ALTER TABLE `user_favorites`
+  ADD CONSTRAINT `user_favorites_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `user_favorites_ibfk_2` FOREIGN KEY (`car_id`) REFERENCES `carads` (`id`) ON DELETE CASCADE;
+COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

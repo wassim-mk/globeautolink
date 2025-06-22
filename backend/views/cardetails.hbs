@@ -94,12 +94,12 @@
                 <li>Engine Type: {{car.energy}}</li>
                 <li>Drive: {{car.wd}}</li>
             </ul>
-            <p class="price">{{car.price}} DA</p>
+            <p class="price">{{car.price}} €</p>
             <p class="payment-info">Payment available in installments.</p>
         </div>
 
         <div class="car-meta">
-            <p><strong>{{car.price}} DA</strong></p>
+            <p><strong>{{car.price}} €</strong></p>
             <ul>
                 <li><span>Year</span>{{car.year}}</li>
                 <li><span>Gearbox</span>{{car.gearbox}}</li>
@@ -118,7 +118,7 @@
     <a href="/cardetails/{{id}}" class="card-link">
       <div class="card">
         <img src="{{#if image}}{{image}}{{else}}/img/default.jpg{{/if}}" alt="{{title}}">
-        <p>{{title}}<br>{{price}} DA</p>
+        <p>{{title}}<br>{{price}} €</p>
         <div class="msg-btn">View</div>
       </div>
     </a>

@@ -96,7 +96,10 @@ router.get('/', async (req, res) => {
         res.status(500).send("Server error");
     }
 });
-
+// Route pour privacy policy 
+router.get('/privacypolicy', (req, res) => {
+  res.render('privacypolicy', { user: req.user });
+});
 // Route pour afficher le profil de l'utilisateur
 
 router.get('/profil', verifyToken, async (req, res) => {
